@@ -1,5 +1,6 @@
 import { Check, Sparkles, ArrowRight, Zap, Shield, Users, Award } from "lucide-react";
 import Link from "next/link";
+import ProCheckoutButton from "@/components/ProCheckoutButton";
 
 export default function PricingPage() {
   const plans = [
@@ -8,67 +9,49 @@ export default function PricingPage() {
       price: "Free",
       period: "forever",
       description:
-        "Perfect for students, personal projects and small businesses.",
+        "A free plan for trying AutoPOS or running one small business.",
       features: [
-        "AI POS Generation",
-        "POS Management",
+        "Generate 1 POS system",
+        "Unlimited edits to your POS",
+        "Up to 3 cashier accounts",
         "Basic Analytics",
         "Receipt Generation",
-        "1 POS System",
         "Email Support",
       ],
       featured: false,
+      checkout: false,
       buttonText: "Get Started Free",
       buttonLink: "/sign-up",
     },
     {
-      name: "Professional",
-      price: "29TND",
-      period: "/month",
+      name: "Pro",
+      price: "10 TND",
+      period: "/30 days",
       description:
-        "Designed for growing businesses that need advanced management tools.",
+        "For growing businesses. Pay once and renew manually every 30 days.",
       features: [
-        "Unlimited POS Systems",
+        "Unlimited POS systems",
+        "Unlimited cashier accounts",
         "Advanced Analytics",
-        "Cashier Management",
-        "Real-time Notifications",
-        "AI POS Editing",
-        "Priority Support",
+        "Unlimited AI POS editing",
+        "Receipt Generation",
+        "Email Support",
       ],
       featured: true,
-      buttonText: "Join Waitlist",
-      buttonLink: "/waitlist",
+      checkout: true,
     },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      period: "",
-      description:
-        "Advanced solutions for organizations with multiple locations.",
-      features: [
-        "Multi-Store Management",
-        "Custom Integrations",
-        "Advanced Security",
-        "Dedicated Support Team",
-        "Scalable Infrastructure",
-        "Custom Feature Development",
-      ],
-      featured: false,
-      buttonText: "Contact Sales",
-      buttonLink: "/contact",
-    },
-  ];
+  ] as const;
 
   const faqs = [
     {
       question: "Is AutoPOS free to use?",
       answer:
-        "Yes. AutoPOS is currently available free of charge for testing, demonstrations and early adopters. Our Starter plan remains free forever with core features included.",
+        "Yes. Starter is free forever and includes one POS system, up to three cashiers, unlimited edits to that POS, basic analytics, and receipt generation.",
     },
     {
       question: "Can I create multiple POS systems?",
       answer:
-        "Yes. AutoPOS allows businesses to generate and manage multiple POS configurations based on their needs. The Starter plan includes 1 POS system, while Professional and Enterprise plans offer unlimited systems.",
+        "Starter includes one POS system. Pro includes unlimited POS systems and cashier accounts.",
     },
     {
       question: "Does AutoPOS use AI?",
@@ -76,14 +59,14 @@ export default function PricingPage() {
         "Yes. AutoPOS uses Google Gemini AI to generate and modify POS systems using natural language. This allows you to create and customize your POS without any technical expertise.",
     },
     {
-      question: "What payment methods do you accept?",
+      question: "How do Pro payments and renewals work?",
       answer:
-        "We accept all major credit cards and bank transfers. Enterprise customers can also arrange for invoice-based billing.",
+        "Pro costs 10 TND for 30 days and is paid through Konnect. Renewal is manual: you choose when to pay again, and there are no automatic charges.",
     },
     {
-      question: "Can I upgrade or downgrade my plan?",
+      question: "What happens when my Pro term expires?",
       answer:
-        "Absolutely! You can upgrade or downgrade your plan at any time. Changes will be reflected in your next billing cycle.",
+        "Your account returns to Starter limits. Existing POS data remains available, but creating more POS systems or requesting additional cashiers requires an active Pro term.",
     },
   ];
 
@@ -111,22 +94,22 @@ export default function PricingPage() {
           </h1>
 
           <p className="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-gray-600 leading-relaxed">
-            AutoPOS is currently available for free while we continue building
-            the next generation of AI-powered business management tools.
+            Start free with Starter, or unlock unlimited POS systems and
+            cashiers with Pro for 10 TND every 30 days.
           </p>
 
           {/* Toggle Label */}
           <div className="mt-10 inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-sm border border-gray-200/50 shadow-sm">
-            <span className="text-sm font-medium text-violet-600">Free Forever</span>
+            <span className="text-sm font-medium text-violet-600">Starter is free forever</span>
             <span className="w-px h-6 bg-gray-300" />
-            <span className="text-sm text-gray-500">No credit card required</span>
+            <span className="text-sm text-gray-500">Pro renews manually</span>
           </div>
         </div>
       </section>
 
       {/* Plans */}
-      <section className="max-w-7xl mx-auto px-6 pb-24">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <section id="plans" className="max-w-5xl mx-auto px-6 pb-24">
+        <div className="grid md:grid-cols-2 gap-8">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -186,9 +169,12 @@ export default function PricingPage() {
 
               {/* CTA Button */}
               <div className="mt-10">
-                <Link
-                  href={plan.buttonLink}
-                  className={`
+                {plan.checkout ? (
+                  <ProCheckoutButton />
+                ) : (
+                  <Link
+                    href={plan.buttonLink}
+                    className={`
                     w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium transition-all duration-300
                     ${
                       plan.featured
@@ -199,16 +185,14 @@ export default function PricingPage() {
                 >
                   {plan.buttonText}
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                  </Link>
+                )}
               </div>
 
-              {/* Trust Badge */}
               {plan.featured && (
-                <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500">
+                <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500 text-center">
                   <Shield className="w-3.5 h-3.5" />
-                  <span>14-day free trial</span>
-                  <span className="w-px h-3 bg-gray-300" />
-                  <span>Cancel anytime</span>
+                  <span>One-time payment • renew manually • no automatic charges</span>
                 </div>
               )}
             </div>
@@ -228,12 +212,12 @@ export default function PricingPage() {
             {
               icon: Users,
               title: "Flexible Scaling",
-              description: "Upgrade or downgrade anytime as your business grows",
+              description: "Move to Pro when you need more POS systems or cashiers",
             },
             {
               icon: Award,
-              title: "Early Adopter Benefits",
-              description: "Lock in special pricing for being an early user",
+              title: "Manual Renewal",
+              description: "Pro stays active for 30 days, then renew only when you choose",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -334,17 +318,17 @@ export default function PricingPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/contact"
+                href="#plans"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition-all duration-300 ring-1 ring-white/30"
               >
-                Talk to Sales
+                View Plans
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-white/80">
               <span>✓ No credit card required</span>
               <span>✓ Free forever plan</span>
-              <span>✓ Cancel anytime</span>
+              <span>✓ No automatic Pro renewal</span>
             </div>
           </div>
         </div>

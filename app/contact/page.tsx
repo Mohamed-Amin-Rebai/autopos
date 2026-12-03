@@ -4,12 +4,11 @@ import {
   MapPin,
   ArrowRight,
   CheckCircle,
-  Send,
   User,
   Clock,
   Sparkles,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export default function ContactPage() {
   return (
@@ -42,15 +41,8 @@ export default function ContactPage() {
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
-              href="#contact-form"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-medium shadow-lg shadow-violet-500/30 hover:shadow-violet-500/40 hover:scale-105 transition-all duration-300"
-            >
-              Send Message
-              <Send className="w-4 h-4" />
-            </a>
-            <a
               href="mailto:contact@smartautopos.tech"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-gray-700 font-medium shadow-sm hover:shadow-md hover:bg-gray-50 transition-all duration-300 ring-1 ring-gray-200"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-medium shadow-lg shadow-violet-500/30 hover:shadow-violet-500/40 hover:scale-105 transition-all duration-300"
             >
               <Mail className="w-4 h-4" />
               Email Directly
@@ -76,104 +68,10 @@ export default function ContactPage() {
       </section>
 
       {/* Content */}
-      <section className="max-w-7xl mx-auto px-6 pb-24" id="contact-form">
-        <div className="grid lg:grid-cols-2 gap-10">
-          
-          {/* Form */}
-          <div className="bg-white rounded-3xl border border-gray-200/80 p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-100 to-indigo-100 flex items-center justify-center">
-                <MessageSquare className="w-5 h-5 text-violet-600" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Send us a message
-                </h2>
-                <p className="text-sm text-gray-500">
-                  We&apos;ll get back to you within 24 hours
-                </p>
-              </div>
-            </div>
+      <section className="max-w-4xl mx-auto px-6 pb-24">
+        {/* Contact Info */}
+        <div className="space-y-6">
 
-            <form className="mt-8 space-y-5">
-              <div className="grid md:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <input
-                      type="text"
-                      placeholder="John Doe"
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-200"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <input
-                      type="email"
-                      placeholder="john@example.com"
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-200"
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
-                </label>
-                <div className="relative">
-                  <MessageSquare className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="How can we help?"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-200"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Message <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  rows={6}
-                  placeholder="Tell us about your project, questions, or ideas..."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 resize-none focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-200"
-                  required
-                />
-                <p className="mt-1.5 text-xs text-gray-400 text-right">
-                  Minimum 10 characters
-                </p>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white py-3.5 rounded-xl font-medium hover:shadow-lg hover:shadow-violet-500/30 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2"
-              >
-                Send Message
-                <Send className="w-4 h-4" />
-              </button>
-
-              <p className="text-xs text-center text-gray-400">
-                By submitting, you agree to our Privacy Policy
-              </p>
-            </form>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6">
-            
             {/* Project Information */}
             <div className="bg-white rounded-3xl border border-gray-200/80 p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center gap-3">
@@ -221,7 +119,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-xs text-gray-500">Email</p>
-                    <a 
+                    <a
                       href="mailto:contact@smartautopos.tech"
                       className="text-gray-700 hover:text-violet-600 transition-colors duration-200"
                     >
@@ -282,7 +180,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/in/mohamed-amin-rebai-833aa0364/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 hover:border-violet-300 hover:bg-violet-50 hover:scale-105 transition-all duration-200 text-sm font-medium text-gray-700"
@@ -291,21 +189,11 @@ export default function ContactPage() {
                   LinkedIn
                 </a>
 
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 hover:border-violet-300 hover:bg-violet-50 hover:scale-105 transition-all duration-200 text-sm font-medium text-gray-700"
-                >
-                  <FaTwitter  className="w-4 h-4" />
-                  Twitter
-                </a>
               </div>
 
             </div>
 
           </div>
-        </div>
       </section>
 
       {/* Quick Response Section */}
@@ -359,15 +247,8 @@ export default function ContactPage() {
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
-                href="#contact-form"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-violet-700 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
-              >
-                Send Message Now
-                <Send className="w-4 h-4" />
-              </a>
-              <a
                 href="mailto:contact@smartautopos.tech"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition-all duration-300 ring-1 ring-white/30"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-violet-700 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
                 <Mail className="w-4 h-4" />
                 Email Directly

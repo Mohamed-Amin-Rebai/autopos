@@ -4,11 +4,11 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import {features, steps} from "@/lib/landing-data";
-import { 
-  ArrowRight, 
-  Sparkles, 
-  ShoppingBag, 
+import { features, steps } from "@/lib/landing-data";
+import {
+  ArrowRight,
+  Sparkles,
+  ShoppingBag,
   CheckCircle,
 } from "lucide-react";
 
@@ -29,7 +29,7 @@ export default function Home() {
 
       {/* 🌟 HERO SECTION */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-4 md:px-6 overflow-hidden">
-        
+
         {/* Background Glows */}
         <motion.div
           style={{ y: y1, opacity }}
@@ -43,7 +43,7 @@ export default function Home() {
 
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            
+
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -147,13 +147,13 @@ export default function Home() {
             className="relative rounded-2xl overflow-hidden shadow-2xl shadow-violet-500/10 border border-gray-200/50"
           >
             <Image
-              src="/landingpage.png"
+              src="/landingpage.jpg"
               alt="AutoPOS Preview"
               width={1536}
               height={1024}
               className="w-full h-auto object-cover"
             />
-            
+
             {/* Decorative glows */}
             <div className="absolute -top-20 -left-20 w-60 h-60 bg-violet-400 rounded-full blur-[120px] opacity-20 pointer-events-none" />
             <div className="absolute -bottom-20 -right-20 w-60 h-60 bg-indigo-400 rounded-full blur-[120px] opacity-20 pointer-events-none" />
@@ -164,7 +164,7 @@ export default function Home() {
       {/* 🌟 FEATURES SECTION */}
       <section id="features" className="py-20 md:py-32 px-4 md:px-6 relative">
         <div className="max-w-6xl mx-auto">
-          
+
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -261,7 +261,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-violet-600/5 via-indigo-600/5 to-purple-600/5" />
         <div className="absolute top-[-200px] right-[-200px] w-[400px] h-[400px] bg-violet-300 rounded-full blur-[160px] opacity-20" />
         <div className="absolute bottom-[-200px] left-[-200px] w-[400px] h-[400px] bg-indigo-300 rounded-full blur-[160px] opacity-20" />
-        
+
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}

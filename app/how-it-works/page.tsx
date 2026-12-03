@@ -339,7 +339,7 @@ export default function HowItWorksPage() {
             </h2>
             <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
               Let AI do the heavy lifting while you focus on running your business.
-              Start your free trial and see the difference.
+              Start with our free Starter plan and see the difference.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -360,8 +360,8 @@ export default function HowItWorksPage() {
 
             <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-white/80">
               <span>✓ No credit card required</span>
-              <span>✓ 14-day free trial</span>
-              <span>✓ Cancel anytime</span>
+              <span>✓ Starter is free forever</span>
+              <span>✓ Pro renews manually</span>
             </div>
           </div>
         </div>

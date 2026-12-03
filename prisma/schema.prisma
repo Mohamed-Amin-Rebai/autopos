@@ -8,19 +8,44 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  clerkId   String   @unique
-  email     String   @unique
-  name      String?
-  role      String   @default("user") // user | manager | admin
-  createdAt DateTime @default(now())
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  clerkId       String    @unique
+  email         String    @unique
+  name          String?
+  role          String    @default("user") // user | manager | admin
+  plan          String    @default("starter")
+  planExpiresAt DateTime?
+  createdAt     DateTime  @default(now())
 
-  pos                POS[]
-  orders             Order[]
-  tickets            SupportTicket[]
-  notifications      Notification[]
-  cashierRequests    CashierRequest[]
-  analyticsSummaries AnalyticsSummary[]
+  pos                  POS[]
+  orders               Order[]
+  subscriptionPayments SubscriptionPayment[]
+  tickets              SupportTicket[]
+  notifications        Notification[]
+  cashierRequests      CashierRequest[]
+  analyticsSummaries   AnalyticsSummary[]
+}
+
+enum SubscriptionPaymentStatus {
+  pending
+  paid
+  failed
+}
+
+model SubscriptionPayment {
+  id               String                    @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String                    @db.ObjectId
+  paymentRef       String?                   @unique
+  receiverWalletId String
+  amount           Int                       @default(10000)
+  periodDays       Int                       @default(30)
+  status           SubscriptionPaymentStatus @default(pending)
+  createdAt        DateTime                  @default(now())
+  paidAt           DateTime?
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, status, createdAt])
 }
 
 model POS {

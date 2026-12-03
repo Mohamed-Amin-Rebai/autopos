@@ -8,6 +8,7 @@ import {
   checkRateLimit,
   rateLimitResponse,
 } from "@/lib/rateLimit";
+import { getEffectivePlan, STARTER_LIMITS } from "@/lib/plans";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -26,6 +27,22 @@ export async function POST(req: Request) {
       { error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (getEffectivePlan(dbUser) === "starter") {
+    const posCount = await prisma.pOS.count({
+      where: { userId: dbUser.id },
+    });
+
+    if (posCount >= STARTER_LIMITS.pos) {
+      return NextResponse.json(
+        {
+          error: "Starter plan allows one POS. Upgrade to Pro to create more.",
+          code: "PLAN_LIMIT_REACHED",
+        },
+        { status: 403 },
+      );
+    }
   }
 
   try {

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getOrCreateUser } from "@/lib/getOrCreateUser";
 import { isValidObjectId } from "@/lib/isValidObjectId";
 import type { CashierRequestConfig, GeneratedCashierCredentials } from "@/lib/types";
+import { getEffectivePlan, STARTER_LIMITS } from "@/lib/plans";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
@@ -51,6 +52,57 @@ export async function POST(req: Request) {
         { error: "Already approved or rejected" },
         { status: 400 }
       );
+    }
+
+    const owner = await prisma.user.findUnique({
+      where: { id: request.ownerId },
+    });
+
+    if (!owner) {
+      return NextResponse.json(
+        { error: "Cashier request owner not found" },
+        { status: 404 },
+      );
+    }
+
+    if (getEffectivePlan(owner) === "starter") {
+      const posIds = (
+        await prisma.pOS.findMany({
+          where: { userId: owner.id },
+          select: { id: true },
+        })
+      ).map((userPos) => userPos.id);
+
+      const [posCount, existingCashierCount, pendingRequests] = await Promise.all([
+        prisma.pOS.count({ where: { userId: owner.id } }),
+        prisma.cashier.count({ where: { posId: { in: posIds } } }),
+        prisma.cashierRequest.findMany({
+          where: {
+            ownerId: owner.id,
+            status: "pending",
+            id: { not: request.id },
+          },
+          select: { requestedCashiers: true },
+        }),
+      ]);
+      const reservedCashiers = pendingRequests.reduce(
+        (total, pendingRequest) => total + pendingRequest.requestedCashiers,
+        0,
+      );
+
+      if (
+        posCount > STARTER_LIMITS.pos ||
+        existingCashierCount + reservedCashiers + request.requestedCashiers >
+          STARTER_LIMITS.cashiers
+      ) {
+        return NextResponse.json(
+          {
+            error: "This cashier request exceeds the owner's current Starter plan limits.",
+            code: "PLAN_LIMIT_REACHED",
+          },
+          { status: 409 },
+        );
+      }
     }
 
     // fetch POS details for friendly usernames

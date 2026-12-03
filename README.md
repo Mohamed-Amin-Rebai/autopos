@@ -636,6 +636,13 @@ UPSTASH_REDIS_REST_TOKEN=
 
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 CLERK_SECRET_KEY=
+
+# Optional Pro checkout via Konnect
+KONNECT_API_KEY=
+KONNECT_RECEIVER_WALLET_ID=
+APP_URL=
+# Use https://api.sandbox.konnect.network/api/v2 for sandbox testing.
+KONNECT_API_BASE_URL=https://api.konnect.network/api/v2
 ```
 
 ## Generate Prisma Client

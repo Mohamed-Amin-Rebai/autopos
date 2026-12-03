@@ -341,7 +341,7 @@ export default function SolutionsPage() {
             </h2>
             <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
               Let AutoPOS generate a complete point of sale system designed
-              specifically for your industry. Start your free trial today.
+              specifically for your industry. Start with our free Starter plan.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -349,21 +349,21 @@ export default function SolutionsPage() {
                 href="/sign-up"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-violet-700 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
-                Start Free Trial
+                Get Started Free
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/contact"
+                href="/pricing"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition-all duration-300 ring-1 ring-white/30"
               >
-                Contact Sales
+                View Plans
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-white/80">
               <span>✓ No credit card required</span>
-              <span>✓ 14-day free trial</span>
-              <span>✓ Cancel anytime</span>
+              <span>✓ Starter is free forever</span>
+              <span>✓ Pro renews manually</span>
             </div>
           </div>
         </div>

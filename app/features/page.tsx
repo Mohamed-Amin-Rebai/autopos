@@ -147,11 +147,11 @@ export default function FeaturesPage() {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-emerald-500" />
-              <span>14-day free trial</span>
+              <span>Starter is free forever</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-emerald-500" />
-              <span>Cancel anytime</span>
+              <span>Pro renews manually</span>
             </div>
           </div>
         </div>
@@ -292,7 +292,7 @@ export default function FeaturesPage() {
             </h2>
             <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
               Generate, customize and manage your business with the power of AI.
-              Start your free trial today.
+              Start with our free Starter plan today.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -300,19 +300,19 @@ export default function FeaturesPage() {
                 href="/sign-up"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-violet-700 font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
-                Start Free Trial
+                Get Started Free
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/contact"
+                href="/pricing"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition-all duration-300 ring-1 ring-white/30"
               >
-                Contact Sales
+                View Plans
               </Link>
             </div>
 
             <p className="mt-6 text-sm text-white/80">
-              No credit card required • 14-day free trial • Cancel anytime
+              Starter is free forever • Pro renews manually every 30 days
             </p>
           </div>
         </div>

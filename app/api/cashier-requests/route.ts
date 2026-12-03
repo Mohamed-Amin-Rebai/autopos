@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getOrCreateUser } from "@/lib/getOrCreateUser";
+import { getEffectivePlan, STARTER_LIMITS } from "@/lib/plans";
+import { isValidObjectId } from "@/lib/isValidObjectId";
 
 export async function POST(req: Request) {
   try {
@@ -28,9 +30,20 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!requestedCashiers || requestedCashiers < 1) {
+    if (
+      typeof requestedCashiers !== "number" ||
+      !Number.isInteger(requestedCashiers) ||
+      requestedCashiers < 1
+    ) {
       return NextResponse.json(
         { error: "Invalid cashier count" },
+        { status: 400 }
+      );
+    }
+
+    if (typeof posId !== "string" || !isValidObjectId(posId)) {
+      return NextResponse.json(
+        { error: "Invalid POS ID" },
         { status: 400 }
       );
     }
@@ -61,6 +74,52 @@ export async function POST(req: Request) {
         { error: "Forbidden" },
         { status: 403 }
       );
+    }
+
+    if (getEffectivePlan(user) === "starter") {
+      const [posCount, userPosIds] = await Promise.all([
+        prisma.pOS.count({ where: { userId: user.id } }),
+        prisma.pOS.findMany({
+          where: { userId: user.id },
+          select: { id: true },
+        }),
+      ]);
+
+      if (posCount > STARTER_LIMITS.pos) {
+        return NextResponse.json(
+          {
+            error: "Starter plan allows cashiers for one POS only. Upgrade to Pro to manage more POS systems.",
+            code: "PLAN_LIMIT_REACHED",
+          },
+          { status: 403 },
+        );
+      }
+
+      const posIds = userPosIds.map((userPos) => userPos.id);
+      const [existingCashierCount, pendingRequests] = await Promise.all([
+        prisma.cashier.count({ where: { posId: { in: posIds } } }),
+        prisma.cashierRequest.findMany({
+          where: { ownerId: user.id, status: "pending" },
+          select: { requestedCashiers: true },
+        }),
+      ]);
+      const reservedCashiers = pendingRequests.reduce(
+        (total, request) => total + request.requestedCashiers,
+        0,
+      );
+
+      if (
+        existingCashierCount + reservedCashiers + requestedCashiers >
+        STARTER_LIMITS.cashiers
+      ) {
+        return NextResponse.json(
+          {
+            error: `Starter plan allows up to ${STARTER_LIMITS.cashiers} cashiers, including pending requests. Upgrade to Pro for unlimited cashiers.`,
+            code: "PLAN_LIMIT_REACHED",
+          },
+          { status: 403 },
+        );
+      }
     }
 
     const request = await prisma.cashierRequest.create({
